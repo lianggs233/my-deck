@@ -3,19 +3,19 @@
 - 文件版本：V0.3
 - 文件狀態：已補全 P0 與完整產品 schema；註冊驗證碼 schema（3.2 節）已確認移至後續優化（2026-11-18），本期註冊採免驗證碼端點；忘記密碼已確認改為舊密碼驗證直接重設（2026-11-18），驗證碼重設 schema 移至後續優化
 - 更新時間：2026-11-18 22:30:00 HKT
-- API 基準：`docs/api-design.md` V0.6
-- 登入／權限基準：`docs/auth-permission-design.md` V0.4
-- 需求基準：`docs/requirements.md` V0.22
-- 權限基準：`docs/permissions.md` V0.11
+- API 基準：`docs/design/api-design.md` V0.6
+- 登入／權限基準：`docs/design/auth-permission-design.md` V0.4
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 權限基準：`docs/design/permissions.md` V0.11
 
 ## 1. 目的與共用規則
 
-本文件是 FastAPI Pydantic model、OpenAPI components 及前端 TypeScript 型別的欄位級契約。端點與業務規則以 `docs/api-design.md` 為準；本文件不重述流程，只固定 schema、必填欄位、型別及限制。
+本文件是 FastAPI Pydantic model、OpenAPI components 及前端 TypeScript 型別的欄位級契約。端點與業務規則以 `docs/design/api-design.md` 為準；本文件不重述流程，只固定 schema、必填欄位、型別及限制。
 
 1. JSON 欄位統一 `camelCase`；Pydantic 使用 alias 對應 Python `snake_case`。
 2. request／response model 預設 `extra="forbid"`；不得接受未宣告欄位。
 3. ID、時間、頁碼、版本及狀態均由服務端產生或最終判定；用戶端不得指定他人作者或角色。
-4. 寫入端點的欄位驗證失敗回 `400 VALIDATION_ERROR`；業務拒絕使用 `docs/api-design.md` 的穩定錯誤碼。
+4. 寫入端點的欄位驗證失敗回 `400 VALIDATION_ERROR`；業務拒絕使用 `docs/design/api-design.md` 的穩定錯誤碼。
 5. 所有時間為 ISO-8601 UTC 字串；`pageIndex` 由 0 起算；標註座標為 0–1 的歸一化數值。
 6. 除另有說明，列表回應均包含 `items`、`page`、`pageSize`、`total`。
 
@@ -671,7 +671,7 @@
 4. OpenAPI `components.schemas` 以本文件的 model 名稱註冊；錯誤 envelope 共用 `ApiError`，不得每條路由自訂不同錯誤格式。
 5. 前端只使用 `openapi-typescript` 生成型別及 `openapi-fetch` 呼叫；不得手寫另一份漂移的 interface。
 6. Socket.IO 事件在前端建立獨立 event map，與第 12 節一致；版本檢查及 snapshot 重連放入共用邏輯。
-7. 任何 schema 改動須同步更新本文件、`docs/api-design.md`、OpenAPI、前端生成型別及權限 dependency，並在 PR 顯示契約 diff。
+7. 任何 schema 改動須同步更新本文件、`docs/design/api-design.md`、OpenAPI、前端生成型別及權限 dependency，並在 PR 顯示契約 diff。
 
 ## 15. 驗收清單
 

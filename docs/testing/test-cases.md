@@ -3,10 +3,10 @@
 - 文件版本：V0.4
 - 文件狀態：原型已於 2026-11-18 10:17:02 HKT 由使用者明確確認通過；本文件依已確認 MVP 範圍輸出；註冊擁有者驗證碼已確認移至後續優化（2026-11-18），TC-020～TC-025 改列後續優化、本期不執行；忘記密碼改為舊密碼驗證直接重設（2026-11-18 確認），TC-026～TC-028 改寫，驗證碼重設用例移至後續優化
 - 建立時間：2026-11-18 10:17:02 HKT
-- 需求基準：`docs/requirements.md` V0.22
-- 拆分基準：`docs/breakdown.md` V0.25
-- 權限基準：`docs/permissions.md` V0.9
-- MVP 基準：`docs/mvp-priority.md` V0.5
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 拆分基準：`docs/requirements/breakdown.md` V0.25
+- 權限基準：`docs/design/permissions.md` V0.9
+- MVP 基準：`docs/requirements/mvp-priority.md` V0.5
 - 原型基準：Penpot `my-deck`／`mvp`，使用者已確認通過
 
 ## 1. 測試目標與範圍
@@ -185,11 +185,11 @@
 
 - 108 項 P0 開發任務均至少由一個對應 TC 直接覆蓋；TC-109～TC-110 為跨模組驗收，不重複計入任務覆蓋。
 - REQ-010 的 TC-088～TC-105 按已批准 MVP 非課堂例外，在本人課程成功課件預覽中執行；完整課堂內標註仍屬 P1 後續驗收。
-- REQ-003、REQ-006～REQ-009、REQ-011～REQ-018及未列入 `mvp-priority.md` V0.3 P0 的非功能項，本輪不建立用例。
+- REQ-003、REQ-006～REQ-009、REQ-011～REQ-018及未列入 `docs/requirements/mvp-priority.md` V0.3 P0 的非功能項，本輪不建立用例。
 
 ## 6. 待確認與執行限制
 
 - SMS／電郵真實供應商、正式額度及模板審批仍未完成；本輪以測試替身驗證流程，不能宣稱正式供應商交付。
 - PPT／PPTX 轉換器的正式部署形態、隔離資源及 5 分鐘容量仍需在實作階段驗證。
 - 目前倉庫只完成前後端初始化和健康檢查，尚無業務功能；本文件是 MVP 驗收測試設計，不代表功能已完成。
-- GitHub Project 目前仍保留完整產品拆分卡片；本文件只對應 `docs/mvp-priority.md` V0.3 的 MVP P0 子集。
+- GitHub Project 目前仍保留完整產品拆分卡片；本文件只對應 `docs/requirements/mvp-priority.md` V0.3 的 MVP P0 子集。

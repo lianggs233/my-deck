@@ -4,9 +4,9 @@
 - 文件狀態：已按使用者「先補全 API 設計」補齊 REQ-001～REQ-018 及管理員契約；可作前後端并行開發基線，MVP 實作範圍不變；註冊擁有者驗證碼端點已確認移至後續優化（2026-11-18），本期註冊採免驗證碼 `register/direct`；忘記密碼已確認改為舊密碼驗證直接重設（2026-11-18），驗證碼重設端點移至後續優化
 - 更新時間：2026-11-18 HKT
 - 適用範圍：P0 MVP 契約，以及 REQ-006～REQ-018 與管理員完整產品契約；標示 P1／P2 的端點只供後續對接，**不代表納入 6 天 MVP 實作**
-- 需求基準：`docs/requirements.md` V0.22
-- 權限基準：`docs/permissions.md` V0.10
-- 技術基準：`docs/tech-stack.md` V0.5
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 權限基準：`docs/design/permissions.md` V0.10
+- 技術基準：`docs/design/tech-stack.md` V0.5
 - API 風格：FastAPI、REST/JSON，統一前綴 `/api/v1`
 - 「標籤功能」已確認為 PPT 個人文字標註；若日後改指課程分類標籤，須另設 CourseTag API
 
@@ -24,8 +24,8 @@
 
 ### 2.1 認證與 CSRF
 
-登入、工作階段、CSRF、角色及資源權限的 FastAPI／React 實作約定，以 `docs/auth-permission-design.md` V0.3 為準；本文件中的端點與錯誤格式須與該方案一致。
-- Schema 契約：`docs/api-schemas.md` V0.2；所有 request／response、共用 model、Socket.IO payload 及錯誤 envelope 以該文件為單一欄位基準，避免前後端雙份定義漂移。
+登入、工作階段、CSRF、角色及資源權限的 FastAPI／React 實作約定，以 `docs/design/auth-permission-design.md` V0.3 為準；本文件中的端點與錯誤格式須與該方案一致。
+- Schema 契約：`docs/design/api-schemas.md` V0.2；所有 request／response、共用 model、Socket.IO payload 及錯誤 envelope 以該文件為單一欄位基準，避免前後端雙份定義漂移。
 
 - 登入後由伺服端簽發 `HttpOnly`、`Secure`、`SameSite=Lax` 的 Session Cookie。
 - 所有 Cookie 認證的修改請求必須驗證 `X-CSRF-Token`。

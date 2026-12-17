@@ -2,10 +2,10 @@
 
 - 文件版本：V0.7
 - 更新日期：2026-11-18
-- 需求基準：`docs/requirements.md` V0.22
-- 拆分基準：`docs/breakdown.md` V0.25
-- 權限基準：`docs/permissions.md` V0.11
-- 技術基準：`docs/tech-stack.md` V0.6
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 拆分基準：`docs/requirements/breakdown.md` V0.25
+- 權限基準：`docs/design/permissions.md` V0.11
+- 技術基準：`docs/design/tech-stack.md` V0.6
 - 狀態：48 個具名設計切片已全部輸出 Penpot；註冊擁有者驗證碼已確認移至後續優化（2026-11-18），PG-003 及 PG-002 的驗證碼相關內容本期不開發；忘記密碼已確認改為舊密碼驗證直接重設（2026-11-18），PG-004 改為單頁舊密碼重設表單，PG-005／PG-006 驗證碼重設頁移至後續優化；外部交付連結仍待核對
 
 ## 1. 切片目的與規則

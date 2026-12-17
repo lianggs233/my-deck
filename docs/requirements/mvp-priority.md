@@ -4,10 +4,10 @@
 - 文件狀態：已按使用者「按建議方案吧」確認 MVP 範圍；註冊擁有者驗證碼已確認移至後續優化（2026-11-18），本期註冊採免驗證碼流程；忘記密碼已確認改為舊密碼驗證直接重設（2026-11-18），驗證碼重設移至後續優化
 - 建立時間：2026-11-17 10:16:05 HKT
 - 確認時間：2026-11-17 17:09:38 HKT
-- 需求基準：`docs/requirements.md` V0.22
-- 拆分基準：`docs/breakdown.md` V0.25
-- 權限基準：`docs/permissions.md` V0.11
-- 技術基準：`docs/tech-stack.md` V0.6
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 拆分基準：`docs/requirements/breakdown.md` V0.25
+- 權限基準：`docs/design/permissions.md` V0.11
+- 技術基準：`docs/design/tech-stack.md` V0.6
 
 ## 1. MVP 目標與已確認假設
 
@@ -72,6 +72,6 @@
 
 ## 6. 交付與後續邊界
 
-- Penpot 原型必須交付可驗證的唯讀分享連結，並在 `docs/page-slices.md` 及 `docs/timeline.md` 記錄完整 URL、權限及最後驗證時間；未完成前不得宣稱外部原型已交付。
+- Penpot 原型必須交付可驗證的唯讀分享連結，並在 `docs/requirements/page-slices.md` 及 `docs/process/timeline.md` 記錄完整 URL、權限及最後驗證時間；未完成前不得宣稱外部原型已交付。
 - 原文件核算為 **515 小時**；新增 TASK-333 後，現行文件權威工時為 **517 小時**。外部看板的 **513.86 小時**尚未同步至 517 小時，未完成同步前不得宣稱兩邊一致。
 - 仍需將 P0 切成 MVP-S 並完成任務重排；在此之前不得把完整 P0 當成已承諾的 6 天交付。

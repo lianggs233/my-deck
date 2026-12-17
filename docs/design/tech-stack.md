@@ -3,9 +3,9 @@
 - 文件版本：V0.6
 - 文件狀態：Python 後端、前端 Vite 與 lint 方向已由使用者確認；其餘供應商與部署細節待確認；註冊及密碼重設擁有者驗證均已確認移至後續優化（2026-11-18），本期註冊免驗證碼、忘記密碼以舊密碼驗證，驗證碼基礎設施本期暫不使用
 - 更新日期：2026-11-18
-- 需求基準：`docs/requirements.md` V0.22
-- MVP 基準：`docs/mvp-priority.md` V0.5
-- 權限基準：`docs/permissions.md` V0.11
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- MVP 基準：`docs/requirements/mvp-priority.md` V0.5
+- 權限基準：`docs/design/permissions.md` V0.11
 
 ## 1. 方案目標與原則
 
@@ -310,7 +310,7 @@ classrooms/{classroomId}/exports/{exportJobId}/...
 ### 8.3 Web 與 API 安全
 
 - 嚴格 CORS、同源 CSP、安全 headers 及 request body 限制。
-- 所有 Cookie 寫入操作必須檢查 `Origin`，並按 `docs/api-design.md` 要求 CSRF Token；python-socketio 同樣驗證 Origin 與工作階段。
+- 所有 Cookie 寫入操作必須檢查 `Origin`，並按 `docs/design/api-design.md` 要求 CSRF Token；python-socketio 同樣驗證 Origin 與工作階段。
 - 所有輸入由後端 Pydantic 驗證，資料庫查詢使用 SQLAlchemy 參數化，不拼接 SQL。
 - 上傳與轉換視為不可信邊界；不能因副檔名正確就信任內容。
 - 日誌只記錄 request/task ID、狀態及錯誤碼，不記錄密碼、驗證碼、Cookie、完整 token 或私密標註內容。
@@ -353,7 +353,7 @@ classrooms/{classroomId}/exports/{exportJobId}/...
 | 容量 | k6 + 瀏覽器時間戳；100 總並發下量測發送至其他端完成更新 0–300 ms |
 | CI | 每個變更執行前後端 lint、型別、測試與構建；不通過不部署 |
 
-本節只是工具與驗證策略，**不代替尚未到流程階段的 `docs/test-cases.md`**。
+本節只是工具與驗證策略，**不代替尚未到流程階段的 `docs/testing/test-cases.md`**。
 
 ## 11. MVP 與完整版本啟用範圍
 
@@ -395,7 +395,7 @@ classrooms/{classroomId}/exports/{exportJobId}/...
 4. **第 5 天**：課件預覽、個人標註 CRUD、歸一化座標及本人可見性。
 5. **第 6 天**：端到端修正、錯誤狀態、真實 PPT 樣本、香港演示環境及核心驗收。
 
-此順序依 `docs/mvp-priority.md`；完整 P0 工時超出風險仍需另行切出並確認 MVP-S，不把技術方案視為範圍已確認。
+此順序依 `docs/requirements/mvp-priority.md`；完整 P0 工時超出風險仍需另行切出並確認 MVP-S，不把技術方案視為範圍已確認。
 
 ## 14. 風險與待確認事項
 
@@ -405,7 +405,7 @@ classrooms/{classroomId}/exports/{exportJobId}/...
 | TECH-Q-002 | SMS／Email 生產供應商 | 需確認 `+852` 支援、發送資格、費用及資料處理地區；adapter 防止鎖定供應商 |
 | TECH-Q-003 | 真實 PPT 相容性及 5 分鐘目標 | 必須提供代表性課件做 LibreOffice 樣本驗證；這是最大技術風險 |
 | TECH-Q-004 | `.ppt` 匯出品質 | python-pptx 原生輸出 PPTX，舊 PPT 依賴 LibreOffice 二次轉換，需用真實結果驗收 |
-| TECH-Q-005 | MVP-S 最終範圍 | `docs/mvp-priority.md` V0.3 的 P0 已確認，但 P0 仍超出 6 天時間盒；MVP-S 最小交付切片尚待確認 |
+| TECH-Q-005 | MVP-S 最終範圍 | `docs/requirements/mvp-priority.md` V0.3 的 P0 已確認，但 P0 仍超出 6 天時間盒；MVP-S 最小交付切片尚待確認 |
 | TECH-Q-006 | 外部通知與資料地區 | 手機／電郵供應商可能處理識別資料；需最少化內容、確認合規並記錄例外邊界 |
 | TECH-Q-007 | 100 並發下 300 ms 的驗收環境 | 需固定服務地區、量測起訖點及瀏覽器預設網絡條件，避免只量 API 回應時間 |
 | TECH-Q-008 | JS／Python `zxcvbn` 兼容 | 必須鎖定算法、字典及參數並通過共同樣本；不能假定不同語言 port 自然一致 |

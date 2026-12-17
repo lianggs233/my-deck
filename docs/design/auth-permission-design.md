@@ -3,17 +3,17 @@
 - 文件版本：V0.4
 - 文件狀態：已按使用者「前後端并行開發、優先定義 API、方便後期對接」要求整理；管理員分類權限已同步；註冊擁有者驗證已確認移至後續優化（2026-11-18），本期註冊採免驗證碼流程；忘記密碼已確認改為舊密碼驗證直接重設（2026-11-18），驗證碼重設移至後續優化
 - 建立時間：2026-11-17 22:10:16 HKT
-- 需求基準：`docs/requirements.md` V0.22
-- 權限基準：`docs/permissions.md` V0.11
-- API 基準：`docs/api-design.md` V0.6
-- 技術基準：`docs/tech-stack.md` V0.5
+- 需求基準：`docs/requirements/requirements.md` V0.22
+- 權限基準：`docs/design/permissions.md` V0.11
+- API 基準：`docs/design/api-design.md` V0.6
+- 技術基準：`docs/design/tech-stack.md` V0.5
 
 ## 1. 目標與邊界
 
 1. 前端 React + Vite 與後端 FastAPI 可由不同工作線并行開發，以 OpenAPI／JSON Schema 作為唯一 API 契約。
 2. 登入、工作階段、CSRF、角色及資源權限均由後端最終判定；前端只負責呈現與收集輸入。
 3. MVP 只交付老師、學生帳號及預建課程成員關係；不開發管理員後台、訪客流程及即時課堂。
-4. 本方案不改變已確認需求；只把 `docs/api-design.md` 與 `docs/permissions.md` 轉成可實作的 FastAPI／React 約定。
+4. 本方案不改變已確認需求；只把 `docs/design/api-design.md` 與 `docs/design/permissions.md` 轉成可實作的 FastAPI／React 約定。
 
 ## 2. 認證與註冊流程
 

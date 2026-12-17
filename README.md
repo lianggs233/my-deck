@@ -94,13 +94,13 @@ corepack pnpm format:check
 corepack pnpm build
 ```
 
-尚未建立測試用例；依專案流程，須待互動原型取得使用者明確確認後才可編寫 `docs/test-cases.md`。
+尚未建立測試用例；依專案流程，須待互動原型取得使用者明確確認後才可編寫 `docs/testing/test-cases.md`。
 
 ## 主要文件
 
-- `docs/requirements.md`：完整產品需求。
-- `docs/mvp-priority.md`：MVP 範圍與優先級。
-- `docs/breakdown.md`：功能任務、依賴及小時估算。
-- `docs/api-design.md`：REST、Socket.IO 與錯誤碼設計。
-- `docs/api-schemas.md`：request／response 欄位契約。
-- `docs/auth-permission-design.md`：認證、Session、CSRF 及權限設計。
+- `docs/requirements/requirements.md`：完整產品需求。
+- `docs/requirements/mvp-priority.md`：MVP 範圍與優先級。
+- `docs/requirements/breakdown.md`：功能任務、依賴及小時估算。
+- `docs/design/api-design.md`：REST、Socket.IO 與錯誤碼設計。
+- `docs/design/api-schemas.md`：request／response 欄位契約。
+- `docs/design/auth-permission-design.md`：認證、Session、CSRF 及權限設計。
